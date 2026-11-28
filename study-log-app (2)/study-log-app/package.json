@@ -1,9 +1,0 @@
-{
-  "name": "study-log-app",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Simple server-rendered study log app",
-  "scripts": {"start": "node server.js"},
-  "engines": {"node": ">=20"},
-  "license": "MIT"
-}
