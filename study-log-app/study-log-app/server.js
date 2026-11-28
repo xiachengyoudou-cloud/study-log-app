@@ -58,7 +58,7 @@ function render(records, csrf, message='') {
       <form method="post" action="/delete"><input type="hidden" name="id" value="${escapeHtml(item.id)}"><input type="hidden" name="csrf" value="${csrf}"><button class="delete" type="submit" aria-label="記録を削除">削除</button></form></div>
     </article>`).join('') : '<div class="empty">まだ記録がありません。最初の学習を追加しましょう。</div>';
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>まなびログ | 学習記録</title><link rel="stylesheet" href="/style.css"></head><body>
-  <main class="container"><header><div class="brand">MANABI LOG</div><h1>今日の学びを、<br>明日の自分へ。</h1><p class="lead">学習内容と時間を記録して、日々の積み重ねを見える化。</p></header>
+  <main class="container"><header><div class="brand">MANABI LOG</div><h1>学ぼ</h1><p class="lead">学習内容と時間を記録して、日々の積み重ねを見える化。</p></header>
   <section class="stats" aria-label="学習状況"><div><span class="stat-label">学習記録</span><strong>${records.length}</strong><span>件</span></div><div><span class="stat-label">合計学習時間</span><strong>${minutes}</strong><span>分</span></div></section>
   <section class="panel"><h2>学習を記録する</h2>${message ? `<p class="error" role="alert">${escapeHtml(message)}</p>` : ''}
   <form method="post" action="/add"><input type="hidden" name="csrf" value="${csrf}"><div class="form-grid"><label>科目・ジャンル<input name="subject" required maxlength="30" placeholder="例：Webプログラミング"></label><label>学習時間（分）<input name="minutes" required type="number" min="1" max="1440" placeholder="例：45"></label></div>
